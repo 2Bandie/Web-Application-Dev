@@ -1,4 +1,10 @@
-# Pulse — Multiplayer Rhythm Arena
+# Pulse — Rhythm Arena
+
+[Play offline solo on Pages](https://2bandie.github.io/Web-Application-Dev/Projects/Midterm/). Load the page online once before disconnecting. Use D, F, J, K or tap the lanes. Each completed track can set a personal best in this browser.
+
+For local solo play, run `npm ci` and `npm run dev` in `frontend`, then visit http://127.0.0.1:5500/?offline. Production builds default to offline solo unless VITE_BACKEND_URL is set. The bundled frontend/src/catalog.json contains the eight seeded SongSerializer records.
+
+## Online multiplayer
 
 A playable adaptation of Project 6 (Competitive Typeracer). Instead of typing characters, players hit **D / F / J / K** in time with a shared note chart. Django owns timing, scoring, room state, and historical results; React + strict TypeScript renders the game and competitors.
 

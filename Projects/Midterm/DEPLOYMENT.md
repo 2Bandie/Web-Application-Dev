@@ -1,12 +1,12 @@
-# Publish Pulse: GitHub Pages + Render
+# Publish Pulse on GitHub Pages
 
-The deployment configuration is prepared; creating these account resources and enabling Pages still requires your GitHub/Render account. Neither service is claimed live until its deployment succeeds.
+Choose GitHub Actions as the Pages source. Push to main or run the Pages workflow manually. It packages the other static projects alongside Pulse and ignores PULSE_BACKEND_URL.
 
-Public frontend, once published:
+Open https://2bandie.github.io/Web-Application-Dev/Projects/Midterm/ online once and let the browser cache the game. Reload offline and check that all eight tracks appear. Scores stay in this browser. Clearing site data removes both scores and cached files.
 
-**https://2bandie.github.io/Web-Application-Dev/Projects/Midterm/**
+## Optional online deployment
 
-GitHub Pages only hosts the built React files. Django, authentication, WebSockets, and data live on Render. This does not require changing your local port-5500 workflow.
+For a separate build with accounts and multiplayer, configure the backend below and set VITE_BACKEND_URL at build time. Use main for the latest migrations.
 
 ## 1. Create a PostgreSQL database on Render
 
@@ -23,7 +23,7 @@ In Render, choose **New → Web Service**, connect GitHub, and select `2Bandie/W
 
 | Setting | Value |
 | --- | --- |
-| Branch | `multiplayer-rhythm-arena` |
+| Branch | `main` |
 | Root Directory | `Projects/Midterm/backend` |
 | Runtime | Python |
 | Build Command | `bash build.sh` |
@@ -60,48 +60,6 @@ Optional: Render Blueprints can use `Projects/Midterm/render.yaml` as the Bluepr
 ### One process is intentional
 
 Keep one instance and the provided Daphne command. Room broadcasts currently use an in-memory Channels layer. Multiple instances/processes require adding a shared Redis channel layer first. Accounts and scores are durable in PostgreSQL across service restarts; processes and live sockets reconnect after a restart.
-
-## 3. Connect the frontend to Render
-
-In the GitHub repository, open:
-
-**Settings → Secrets and variables → Actions → Variables → New repository variable**
-
-Direct settings page: https://github.com/2Bandie/Web-Application-Dev/settings/variables/actions
-
-Add:
-
-- **Name:** `PULSE_BACKEND_URL`
-- **Value:** the actual Render HTTPS origin, such as `https://your-assigned-name.onrender.com`
-
-Do not append `/api`, a repository path, or credentials. This URL is public configuration, not a secret. Never put `DATABASE_URL` or `DJANGO_SECRET_KEY` here. Rebuild Pages after changing this variable; Vite embeds it at build time.
-
-## 4. Enable GitHub Pages and publish
-
-1. Merge `multiplayer-rhythm-arena` into `main`, including `.github/workflows/pulse-pages.yml`. You can start a pull request here:
-   https://github.com/2Bandie/Web-Application-Dev/compare/main...multiplayer-rhythm-arena?expand=1
-2. Open **Settings → Pages → Build and deployment → Source**, and select **GitHub Actions**:
-   https://github.com/2Bandie/Web-Application-Dev/settings/pages
-3. In **Actions**, choose **Deploy Pulse and static projects to Pages → Run workflow**, select `main`, and run it. The workflow must be present on the default branch for the manual button to appear. If a push ran before Pages was enabled, rerun it after enabling Pages.
-4. Wait for the publish job to finish. A skipped job means `PULSE_BACKEND_URL` is missing; a failed health step means Render is not ready.
-5. Open the public Pulse URL above and register a new account.
-
-The workflow builds Pulse for `/Web-Application-Dev/Projects/Midterm/`, not the site root, so fonts and scripts load under the correct project path. It includes the repository's existing tracked static assets at their existing paths. The capital-I `Index.html` Wordle page remains available; when no lowercase index exists, its content is also copied to `index.html` for the root entry. Python/backend source, environments, and the Pulse frontend source tree are not copied into the site artifact. Changing Pages to Actions means this workflow becomes responsible for future static-site updates.
-
-Do not publish just the source `frontend` folder using “Deploy from a branch”; browsers cannot execute the unbuilt TypeScript, and Pages cannot proxy Django or WebSockets.
-
-## 5. Verify both halves
-
-- Backend `/api/health/` responds with `status: ok`.
-- The GitHub Pages URL loads the rounded font and song cards; no asset 404s appear.
-- Registration/login works from Pages (REST requests go to Render, not `github.io/api`).
-- Play solo; timing feedback and score updates work.
-- In a second browser/profile, join a multiplayer room. Both players ready up and receive live score updates.
-- Finish a song, then verify records after a reload or backend redeploy.
-
-The client derives `wss://` from the Render HTTPS URL. Render supports WebSocket upgrades through the same web-service endpoint. CORS and WebSocket origin checks both use the exact GitHub Pages origin. If REST works but the socket is denied, check `CORS_ALLOWED_ORIGINS` in Render, then redeploy/restart that service.
-
-No actual Render URL has been configured by the repository itself. Account settings and a real successful deployment remain necessary.
 
 ## Local development and deployment testing
 

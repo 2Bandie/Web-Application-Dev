@@ -14,7 +14,7 @@ import { Arena } from "./Arena";
 import { Standings } from "./Standings";
 import { unlockAudio } from "./audio";
 import type { z } from "zod";
-const levels = ["easy", "normal", "hard", "expert"];
+import { levels, TrackPicker } from "./TrackPicker";
 
 function AuthScreen() {
   const { signIn, error: sessionError } = useAuth();
@@ -256,47 +256,11 @@ function Dashboard() {
             <div className="setup-grid">
               <section className="panel room-builder">
                 <h2 className="panel-title">Pick your track</h2>
-                <div className="track-options">
-                  {songs.map((s) => (
-                    <button
-                      className={`track ${selected === s.id ? "selected" : ""}`}
-                      key={s.id}
-                      data-level={s.difficulty}
-                      aria-pressed={selected === s.id}
-                      onClick={() => setSelected(s.id)}
-                    >
-                      <svg
-                        className="track-art"
-                        aria-hidden="true"
-                        viewBox="0 0 32 32"
-                      >
-                        {[0, 1, 2, 3].map((bar) => (
-                          <rect
-                            key={bar}
-                            x={5 + bar * 6}
-                            y={22 - bar * 5}
-                            width="4"
-                            height={5 + bar * 5}
-                            rx="1"
-                            opacity={
-                              bar <= levels.indexOf(s.difficulty) ? 1 : 0.25
-                            }
-                          />
-                        ))}
-                      </svg>
-                      <span>
-                        <strong>{s.title}</strong>
-                        <small>
-                          {s.difficulty.toUpperCase()} · {s.bpm} BPM
-                          <br />
-                          {Math.round(s.duration_ms / 1000)} sec ·{" "}
-                          {s.chart.length} notes
-                        </small>
-                      </span>
-                      <span className="radio-dot" />
-                    </button>
-                  ))}
-                </div>
+                <TrackPicker
+                  songs={songs}
+                  selected={selected}
+                  setSelected={setSelected}
+                />
                 <div className="play-options">
                   <button
                     disabled={

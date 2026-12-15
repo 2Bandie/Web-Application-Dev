@@ -27,6 +27,7 @@ export const Arena = memo(function Arena({
   initialAudio,
 }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const playLane = useRef<(lane: number) => void>(() => {});
   const roomRef = useRef(room);
   roomRef.current = room;
   const pressed = useRef(new Set<number>());
@@ -81,6 +82,7 @@ export const Arena = memo(function Arena({
     function blur() {
       pressed.current.clear();
     }
+    playLane.current = play;
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
     window.addEventListener("blur", blur);
@@ -254,6 +256,15 @@ export const Arena = memo(function Arena({
         )}
         <canvas
           ref={canvas}
+          onPointerDown={(event) => {
+            if (enabled) {
+              const box = event.currentTarget.getBoundingClientRect();
+              const lane = Math.floor(
+                (4 * (event.clientX - box.left)) / box.width,
+              );
+              if (lane >= 0 && lane < 4) playLane.current(lane);
+            }
+          }}
           className="note-canvas"
           role="img"
           aria-label="Notes descend in four lanes. Press D, F, J, K when a note reaches the green line."

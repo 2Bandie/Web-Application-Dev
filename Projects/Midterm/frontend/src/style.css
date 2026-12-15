@@ -639,3 +639,34 @@ th:last-child {
 .instrument-top .text-button {
   margin-left: auto;
 }
+.offline {
+  max-width: 860px;
+}
+.offline .solo-controls {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.offline p {
+  margin-top: 14px;
+}
+.offline .instrument {
+  margin-top: 12px;
+}
+.offline .note-canvas {
+  touch-action: none;
+}
+@media (max-width: 600px) {
+  .offline main {
+    padding: 10px;
+  }
+  .offline .panel,
+  .offline .instrument {
+    padding: 12px;
+  }
+  .offline button {
+    padding: 9px;
+  }
+  .offline .note-canvas {
+    height: min(430px, 52svh);
+  }
+}
