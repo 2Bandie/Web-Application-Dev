@@ -6,7 +6,7 @@ The original typing competition becomes an accuracy-based rhythm game: character
 | --- | --- | --- | --- | --- |
 | 1 | Player registration and related profiles | `backend/arena/models.py`, `serializers.py` | Create a new account; weak/duplicate credentials fail clearly | One-to-One model, validation, migrations |
 | 2 | JWT sign-in, refresh, and access guards | `backend/config/urls.py`, `frontend/src/auth.tsx`, `api.ts` | Sign in; anonymous protected API calls return 401 | DRF authentication + permissions, Context |
-| 3 | Database-backed selectable rhythm charts | `backend/arena/migrations/0002_seed_tracks.py`, `0004_add_longer_tracks.py`, `models.py` | Choose any of four tracks, including 48-second Midnight Drive and 58-second expert Overdrive | JSON chart validation, read-only REST catalog, typed payloads |
+| 3 | Database-backed selectable rhythm charts | `backend/arena/migrations/0002_seed_tracks.py`, `0004_add_longer_tracks.py`, `0007_expand_catalog.py`, `models.py` | Choose any of eight tracks, including 48-second Midnight Drive and 58-second expert Overdrive | JSON chart validation, read-only REST catalog, typed payloads |
 | 4 | Code-based rooms with four-player capacity | `models.py`, `services.py`, `views.py` | Use Play solo to start privately, or create a multiplayer room; fifth player is rejected | Foreign Keys, Many-to-Many through Participation, transactions |
 | 5 | Ready lobby and host-only controls | `services.py`, `App.tsx` | Everyone readies up; only the host can start | Role-based guards and validated state transitions |
 | 6 | Shared three-second server countdown | `services.py`, `useSession.ts`, `Arena.tsx` | Both browsers start from the same server timestamp | Client-server coordination, clock calibration |

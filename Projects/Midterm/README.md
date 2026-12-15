@@ -15,7 +15,7 @@ From `Projects/Midterm`:
 ./scripts/dev.sh
 ```
 
-Open the Vite server on port **5500** in your local development browser. API and WebSocket requests are proxied to Django on **8001**. Stop the development script with Ctrl+C. Setup can be rerun; migrations do not erase existing accounts or scores. All four tracks are installed by migrations.
+Open the Vite server on port **5500** in your local development browser. API and WebSocket requests are proxied to Django on **8001**. Stop the development script with Ctrl+C. Setup can be rerun; migrations do not erase existing accounts or scores. All eight tracks are installed by migrations.
 
 Alternatively, use two terminals:
 
@@ -45,11 +45,15 @@ Open this folder in VS Code, stop the Live Server extension if it is running, an
 | Track | Difficulty | BPM | Approximate length | Notes | Sound |
 | --- | --- | --- | --- | --- | --- |
 | Glow | Easy | 100 | 22 seconds | 32 | Gentle synth melody |
+| Daybreak | Easy | 96 | 33 seconds | 37 | Rising and falling synth phrases with rests |
 | Neon Circuit | Normal | 140 | 16 seconds | 32 | Faster synth melody |
+| Sidewalk | Normal | 120 | 35 seconds | 74 | House beat with short eighth-note pairs |
 | Midnight Drive | Hard | 128 | 48 seconds | 120 | Four-on-the-floor kick, snare/clap, hats, bass, chords |
+| Crosswind | Hard | 144 | 43 seconds | 136 | Syncopated breakbeat and mirrored runs |
 | Overdrive | Expert | 176 | 58 seconds | 308 | Breakbeat drums, bass, fast alternating eighth-note streams |
+| Redline | Expert | 184 | 45 seconds | 246 | Breakbeat with sustained eighth-note runs |
 
-Both new charts use rounded musical-grid timestamps instead of accumulating millisecond rounding error. Overdrive changes lane patterns between phrases and ends with a sustained stream. The new migrations preserve existing accounts, charts, and results.
+The four additions use rounded musical-grid timestamps instead of accumulating millisecond rounding error. Overdrive changes lane patterns between phrases and ends with a sustained stream. The new migrations preserve existing accounts, charts, and results.
 
 ### Solo playback controls
 
