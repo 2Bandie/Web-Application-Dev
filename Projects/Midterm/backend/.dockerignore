@@ -1,0 +1,10 @@
+*
+!requirements.lock.txt
+!arena/
+!config/
+!manage.py
+!start.sh
+**/__pycache__/
+**/*.pyc
+**/.env*
+**/*.sqlite3

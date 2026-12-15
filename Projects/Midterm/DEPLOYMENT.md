@@ -1,3 +1,5 @@
+For a Docker host with external PostgreSQL, see [Moving Pulse off Render](HOSTING.md). The instructions below cover the original Render deployment.
+
 # Publish Pulse: GitHub Pages + Render
 
 The deployment configuration is prepared; creating these account resources and enabling Pages still requires your GitHub/Render account. Neither service is claimed live until its deployment succeeds.
