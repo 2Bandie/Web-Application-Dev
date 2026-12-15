@@ -218,7 +218,8 @@ class ApiTests(TestCase):
         self.assertEqual(Room.objects.count(), count)
 
     def test_longer_tracks_have_valid_musical_grids_and_expert_density(self):
-        self.assertEqual(Song.objects.count(), 4)
+        for level in ("easy", "normal", "hard", "expert"):
+            self.assertEqual(Song.objects.filter(difficulty=level).count(), 2)
         hard = Song.objects.get(title="Midnight Drive")
         expert = Song.objects.get(title="Overdrive")
         self.assertGreater(hard.duration_ms, 45000)
@@ -229,7 +230,7 @@ class ApiTests(TestCase):
         )
         self.assertEqual(hard.arrangement, "house")
         self.assertEqual(expert.arrangement, "breakbeat")
-        for song in (hard, expert):
+        for song in Song.objects.all():
             song.full_clean()
             self.assertGreater(song.duration_ms, song.chart[-1]["time"] + 500)
 

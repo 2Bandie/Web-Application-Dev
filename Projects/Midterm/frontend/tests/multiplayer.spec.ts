@@ -110,7 +110,7 @@ test("select an expert track and play solo directly with drums, without a lobby"
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await register(page, `solo_${Date.now()}`);
-  await expect(page.locator(".track")).toHaveCount(4);
+  await expect(page.locator(".track")).toHaveCount(8);
   await page.getByRole("button", { name: /Overdrive/ }).click();
   await expect(page.getByRole("button", { name: /Overdrive/ })).toContainText(
     "EXPERT",

@@ -14,6 +14,8 @@ import { Arena } from "./Arena";
 import { Standings } from "./Standings";
 import { unlockAudio } from "./audio";
 import type { z } from "zod";
+const levels = ["easy", "normal", "hard", "expert"];
+
 function AuthScreen() {
   const { signIn, error: sessionError } = useAuth();
   const [register, setRegister] = useState(false);
@@ -128,8 +130,11 @@ function Dashboard() {
   useEffect(() => {
     void api("songs/", PageOfSongs)
       .then((p) => {
-        setSongs(p.results);
-        setSelected(p.results[0]?.id ?? 0);
+        const catalog = [...p.results].sort(
+          (a, b) => levels.indexOf(a.difficulty) - levels.indexOf(b.difficulty),
+        );
+        setSongs(catalog);
+        setSelected(catalog[0]?.id ?? 0);
       })
       .catch((e) => setError(messageOf(e)));
     void loadRecords().catch((e) => setError(messageOf(e)));
@@ -250,18 +255,35 @@ function Dashboard() {
           <>
             <div className="setup-grid">
               <section className="panel room-builder">
-                <h2 className="panel-title">PICK YOUR TRACK</h2>
+                <h2 className="panel-title">Pick your track</h2>
                 <div className="track-options">
                   {songs.map((s) => (
                     <button
                       className={`track ${selected === s.id ? "selected" : ""}`}
                       key={s.id}
+                      data-level={s.difficulty}
                       aria-pressed={selected === s.id}
                       onClick={() => setSelected(s.id)}
                     >
-                      <span className="track-art">
-                        {s.bpm < 120 ? "≈" : "ϟ"}
-                      </span>
+                      <svg
+                        className="track-art"
+                        aria-hidden="true"
+                        viewBox="0 0 32 32"
+                      >
+                        {[0, 1, 2, 3].map((bar) => (
+                          <rect
+                            key={bar}
+                            x={5 + bar * 6}
+                            y={22 - bar * 5}
+                            width="4"
+                            height={5 + bar * 5}
+                            rx="1"
+                            opacity={
+                              bar <= levels.indexOf(s.difficulty) ? 1 : 0.25
+                            }
+                          />
+                        ))}
+                      </svg>
                       <span>
                         <strong>{s.title}</strong>
                         <small>
@@ -301,15 +323,14 @@ function Dashboard() {
                   </button>
                 </div>
                 <p className="hint">
-                  Solo starts your selected song immediately after a countdown.
-                  No room code or ready button needed.
+                  Solo play begins after a short countdown.
                 </p>
               </section>
               <section className="panel invite-panel">
-                <h2 className="panel-title">PLAY WITH OTHERS</h2>
+                <h2 className="panel-title">Join a room</h2>
                 <p>
-                  Create a room and share the room code, or play in another
-                  friend’s lobby. Up to four players.
+                  Enter a friend’s code to play together with up to four
+                  players.
                 </p>
                 <form onSubmit={(e) => void join(e)}>
                   <label htmlFor="room-code">Room code</label>
@@ -335,10 +356,7 @@ function Dashboard() {
                     </button>
                   </div>
                 </form>
-                <p className="hint">
-                  Choose Play solo for single-player. Multiplayer needs a
-                  separate account per player.
-                </p>
+                <p className="hint">Each player needs a separate account.</p>
               </section>
             </div>
             {room ? (
